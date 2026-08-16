@@ -1,0 +1,274 @@
+TEAM = VENGEANCE
+Problem Statement:
+Demand Analysis
+&Production Planning
+TEAM INFORMATION
+Name Enrollment
+No. Role
+Rudra Vable 23C21098 Team Lead
+(Backend + ML)
+Rishabh
+Brahmane 23C21005 Data Handling,
+CSV Cleaning
+Dhairya Patel 23C21051 Frontend Developer
+
+-- 1 of 12 --
+
+TEAM = VENGEANCE
+Table of Contents
+1. Introduction
+1.1 Purpose
+1.2 Scope
+1.3 Definitions
+1.4 Technologies Used
+2. Overall Description
+2.1 Product Perspective
+2.2 Product Functions
+2.3 User Classes
+2.4 Operating Environment
+2.5 Design & Implementation Constraints
+2.6 Assumptions
+3. System Requirements
+3.1 Functional Requirements
+3.2 Non-Functional Requirements
+4. Technologies & Methods Used
+4.1 Machine Learning Models
+4.2 Data Analysis Techniques
+4.3 Statistical Models
+4.4 Rule-Based Logic
+4.5 Public Datasets
+4.6 Mapping & Geospatial Tools
+4.7 Creative Visualizations
+4.8 Backend & Frontend Stack
+5. External Interface Requirements
+5.1 UI Requirements
+
+-- 2 of 12 --
+
+TEAM = VENGEANCE
+5.2 Hardware Interface
+5.3 Software Interface
+5.4 Communication Interface
+6. System Diagram
+7. Database Requirements
+8. Example Product (Pharmacy Domain)
+1. Introduction
+1.1 Purpose
+The aim of this SRS is to explain the requirements of a
+Demand Analysis and Production Planning system designed
+for a pharmaceutical company.
+The system predicts future medicine demand for different
+regions and helps plan how much to produce for the next 1,
+2, and 6 months.
+1.2 Scope
+
+-- 3 of 12 --
+
+TEAM = VENGEANCE
+The system focuses on forecasting demand for a commonly
+used medicine and generating a production plan based on:
+• Regional population
+• Climate
+• Festivals
+• Seasonal diseases
+• Past demand
+• Production capacity
+The platform will assist managers in deciding what to
+produce, where to supply, and how much to manufacture.
+1.3 Definitions
+Term Meaning
+Forecast Estimated future demand
+Production
+Capacity
+Maximum units a plant can
+manufacture
+Region Geographical area for distribution
+Simulation Changing demand values for analysis
+1.4 Technologies Used
+• Frontend: ReactJS, TailwindCSS
+• Backend: Python (FastAPI)
+• ML Models: Holt-Winters, Linear Regression
+• Database: SQLite or CSV
+
+-- 4 of 12 --
+
+TEAM = VENGEANCE
+• Tools: VS Code, Node.js, Python 3.10+
+2. Overall Description
+2.1 Product Perspective
+This is a web-based system built with a separate frontend
+and backend.
+The backend performs forecasting and returns the results to
+the React interface through API calls.
+2.2 Product Functions
+The system will:
+• Take production unit details
+• Take region-related inputs
+• Predict future demand
+• Prepare production plans
+• Allow scenario-based adjustments
+• Display results using charts, tables, and simple maps
+2.3 User Classes
+User Type Description
+Admin Manages region and plant data
+Analyst Views demand predictions and trends
+Manager Uses production suggestions for planning
+2.4 Operating Environment
+
+-- 5 of 12 --
+
+TEAM = VENGEANCE
+• Windows 10 or higher
+• Modern browser (Chrome/Edge)
+• VS Code
+• Python 3.10+
+• Node.js 18+
+2.5 Design & Implementation Constraints
+• Uses sample/synthetic datasets
+• Data input mainly through CSV files
+• Only one medicine is used for demonstration
+2.6 Assumptions
+• Past patterns can be used to predict future trends
+• Production capacity remains constant
+• Regional data provided is reasonably accurate
+3. System Requirements
+3.1 Functional Requirements
+FR1: Production Data Input
+The system must allow the user to enter plant details
+including name, location, and monthly capacity.
+FR2: Regional Data Input
+User or admin can enter information such as population,
+climate type, past demand, festival/monthly effects, and
+seasonal illness data.
+
+-- 6 of 12 --
+
+TEAM = VENGEANCE
+FR3: Demand Forecasting
+The system must generate forecast values for:
+• 1 month
+• 2 months
+• 6 months
+FR4: Production Planning
+The system must distribute production quantity according to
+the capacity of each plant and forecasted demand.
+FR5: Visual Output
+The dashboard must show:
+• Line charts
+• Bar graphs
+• Heat maps
+• Summary indicators
+FR6: Scenario Simulation
+User should be able to increase or decrease demand (e.g.,
++20%) and view updated results.
+FR7: Exporting
+Users must be able to export planning results as a CSV file.
+3.2 Non-Functional Requirements
+NFR1: Performance
+API response for forecasting should complete within 2–3
+seconds.
+
+-- 7 of 12 --
+
+TEAM = VENGEANCE
+NFR2: Usability
+The interface must be simple to understand and easy to
+navigate.
+NFR3: Reliability
+System should remain stable even if some data points are
+missing.
+NFR4: Security
+Only valid CSV formats should be accepted for upload.
+NFR5: Maintainability
+Code must follow modular structure so new products or
+regions can be added easily.
+4. Technologies & Methods Used
+4.1 Machine Learning Models
+• Holt-Winters (to handle seasonal demand changes)
+• Linear Regression (to adjust trends based on region
+factors)
+4.2 Data Analysis Techniques
+• Data cleaning with Pandas
+• Moving averages
+• Trend detection
+• Basic feature engineering
+4.3 Statistical Models
+• Seasonal decomposition
+
+-- 8 of 12 --
+
+TEAM = VENGEANCE
+• Correlation study between factors
+4.4 Rule-Based Logic
+Simple adjustments such as:
+• Festivals → +8% demand
+• Winter/flu season → +15%
+• If demand > capacity → spread to nearest plant
+4.5 Public Datasets
+Datasets used:
+• Indian population statistics
+• Climate data
+• Festival calendar
+• Sample pharmacy sales dataset
+4.6 Mapping & Geospatial Tools
+• React Leaflet for showing regions on map and demand
+coloring.
+4.7 Creative Visualizations
+• Charts using Recharts / Chart.js
+• Heatmap
+• Summary cards and tables
+4.8 Backend & Frontend Stack
+Frontend:
+ReactJS, TailwindCSS, Axios, Recharts, React Leaflet
+
+-- 9 of 12 --
+
+TEAM = VENGEANCE
+Backend:
+Python, FastAPI, Pandas, Statsmodels, Scikit-learn
+5. External Interface Requirements
+5.1 UI Requirements
+The interface must include:
+• Main dashboard
+• Demand prediction page
+• Production planning page
+• Region data input section
+• Simulation page
+Must be responsive and lightweight.
+5.2 Hardware Interface
+Runs on any basic laptop with 8GB RAM.
+5.3 Software Interface
+• REST API between frontend and backend
+• CSV or SQLite for data storage
+5.4 Communication Interface
+Requests and responses must use JSON.
+Frontend communicates with backend via Axios.
+
+-- 10 of 12 --
+
+TEAM = VENGEANCE
+6. System Diagram
+React Frontend → FastAPI Backend → Forecasting Models
+↓
+Database
+7. Database Requirements
+production_units.csv
+| plant_id | plant_name | location | capacity |
+regions.csv
+| region_id | region_name | population | climate |
+festival_index | disease_index |
+past_demand.csv
+| product | region | month | demand |
+8. Example Product (Pharmacy Domain)
+Paracetamol 500 mg Tablets
+Reason:
+• Most used medicine
+• Seasonal changes affect demand
+• Easy to model using available datasets
+
+-- 11 of 12 --
+
+TEAM = VENGEANCE
+
+-- 12 of 12 --
+
