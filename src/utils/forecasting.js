@@ -85,8 +85,12 @@ export function holtWintersForecast(history, steps = 6) {
     let L = y.slice(0, period).reduce((a, b) => a + b, 0) / period;
     
     // Initial Trend (T0)
-    let T = (y.slice(period, period * 2).reduce((a, b) => a + b, 0) / period - L) / period;
-    if (isNaN(T)) T = 200; // Safe fallback if history is short
+    // It compares two full seasons, so with less than that use a small default,
+    // the same way backend/models.py does
+    let T = 200;
+    if (n >= period * 2) {
+      T = (y.slice(period, period * 2).reduce((a, b) => a + b, 0) / period - L) / period;
+    }
     
     // Initial Seasonals (S)
     const S = Array.from({ length: period }, (_, i) => y[i] / L);

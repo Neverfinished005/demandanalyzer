@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# Demand Analysis & Production Planning
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Forecasts medicine demand for five regions of India over the next six months, then splits the production between four plants. The example product is Paracetamol 500mg. All the data in the app is made up.
 
-## Available Scripts
+Built by Team Vengeance as a Semester 5 project: Rudra Vable, Rishabh Brahmane and Dhairya Patel.
 
-In the project directory, you can run:
+## What you can do
 
-### `npm start`
+| Page | What it is for |
+|---|---|
+| Dashboard | Demand, capacity and a region map for the chosen month |
+| Forecasting Models | Compare Holt-Winters (seasonal) with linear regression (trend) |
+| Production Planning | See which plant supplies which region, and where demand overflows |
+| Scenario Simulator | Try a disease outbreak, festival surge, climate change or general growth |
+| Data Intake | Edit plants and regions, and download CSV templates |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run the app
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Needs [Node.js](https://nodejs.org).
 
-### `npm test`
+```bash
+npm install
+npm start          # http://localhost:3000
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The app does its forecasting in the browser, so it works without the backend. The status label at the top shows whether the backend is running.
 
-### `npm run build`
+## Run the backend (optional)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+A FastAPI service with the same forecasting and planning rules, plus model training from your own CSV.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Interactive API docs: http://localhost:8000/docs
 
-### `npm run eject`
+| Endpoint | What it does |
+|---|---|
+| `GET /api/health` | Checks that the service is running |
+| `POST /api/forecast` | Six-month forecast for each region |
+| `POST /api/allocate` | Splits one month's demand between plants |
+| `POST /api/train` | Trains a model on an uploaded CSV |
+| `GET /api/model-info` | Details of the trained model |
+| `POST /api/predict-csv` | Predicts demand with the trained model |
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+A training CSV needs at least `month` and `demand` columns and six rows. See [sample_training_data.csv](backend/sample_training_data.csv).
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Tests
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm test
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Where things are
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/utils/forecasting.js   forecasting and plant allocation used by the app
+src/components/            one file per page, plus the region map
+backend/models.py          the same rules in Python
+backend/ml_trainer.py      training and prediction from a CSV
+```

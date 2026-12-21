@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# backend
+__pycache__/
+.venv/
+backend/trained_model.pkl
+backend/model_metadata.json
